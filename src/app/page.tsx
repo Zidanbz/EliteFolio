@@ -2,7 +2,7 @@
 import React from 'react';
 import { ThreeScene } from '@/components/ThreeScene';
 import { ProjectSection } from '@/components/ProjectSection';
-import { AIReviewSection } from '@/components/AIReviewSection';
+import { ResumeSection } from '@/components/ResumeSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, Code, Cpu, Layout, ArrowRight } from 'lucide-react';
@@ -18,11 +18,11 @@ export default function Home() {
           <span className="font-headline font-bold text-xl tracking-tight text-white uppercase">Elitefolio</span>
         </div>
         <div className="hidden md:flex gap-8 text-sm font-medium text-muted-foreground">
-          <a href="#projects" className="hover:text-primary transition-colors">Projects</a>
-          <a href="#ai-review" className="hover:text-primary transition-colors">AI Auditor</a>
+          <a href="#projects" className="hover:text-primary transition-colors">Work</a>
+          <a href="#resume" className="hover:text-primary transition-colors">Resume</a>
           <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
         </div>
-        <Button variant="outline" className="glass-morphism border-white/10 text-white hidden sm:flex">Hire Me</Button>
+        <Button variant="outline" className="glass-morphism border-white/10 text-white hidden sm:flex">Let's Talk</Button>
       </nav>
 
       {/* Hero Section */}
@@ -105,8 +105,8 @@ export default function Home() {
       {/* Projects Component */}
       <ProjectSection />
 
-      {/* AI Tool Component */}
-      <AIReviewSection />
+      {/* Resume Section Component */}
+      <ResumeSection />
 
       {/* Contact Component */}
       <ContactSection />

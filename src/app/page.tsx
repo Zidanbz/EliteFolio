@@ -1,10 +1,9 @@
-
 import React from 'react';
 import Image from 'next/image';
+import { Navbar } from '@/components/Navbar';
 import { ProjectSection } from '@/components/ProjectSection';
 import { ResumeSection } from '@/components/ResumeSection';
 import { ContactSection } from '@/components/ContactSection';
-import { Button } from '@/components/ui/button';
 import { ChevronDown, Code, Cpu, Layout, ArrowRight, Box } from 'lucide-react';
 import { Toaster } from '@/components/ui/toaster';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -14,25 +13,13 @@ export default function Home() {
 
   return (
     <main className="relative bg-background overflow-hidden">
-      {/* Navbar */}
-      <nav className="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center backdrop-blur-sm border-b border-white/5">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-primary-foreground">P</div>
-          <span className="font-headline font-bold text-xl tracking-tight text-white uppercase">Portfolio</span>
-        </div>
-        <div className="hidden md:flex gap-8 text-sm font-medium text-muted-foreground items-center">
-          <a href="#about" className="text-white hover:text-primary transition-colors">Home</a>
-          <a href="#work" className="hover:text-primary transition-colors">Work</a>
-          <a href="#resume" className="hover:text-primary transition-colors">Resume</a>
-        </div>
-        <div className="hidden sm:block" />
-      </nav>
+      <Navbar />
 
       {/* Hero / About Section */}
       <section id="about" className="relative min-h-screen flex items-center pt-32 pb-20">
         <div className="container px-6 grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
           
-          {/* Left: Profile Image - Smaller & Compact */}
+          {/* Left: Profile Image */}
           <div className="lg:col-span-4 relative animate-in fade-in slide-in-from-left-12 duration-1000">
             <div className="relative aspect-[4/5] max-w-[360px] mx-auto lg:mx-0 rounded-[2rem] overflow-hidden border-2 border-white/5 group shadow-2xl shadow-primary/10">
               {profileImg && (
@@ -44,16 +31,14 @@ export default function Home() {
                   data-ai-hint={profileImg.imageHint}
                 />
               )}
-              {/* Floating Glass Icon */}
               <div className="absolute top-6 right-6 w-12 h-12 glass-morphism rounded-xl flex items-center justify-center border-white/10 animate-float">
                 <Box className="text-white h-6 w-6" />
               </div>
             </div>
-            {/* Decorative element */}
             <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/20 blur-3xl -z-10" />
           </div>
 
-          {/* Right: Content - More space for text */}
+          {/* Right: Content */}
           <div className="lg:col-span-8 animate-in fade-in slide-in-from-right-12 duration-1000 delay-200">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[10px] font-bold uppercase tracking-widest text-primary mb-6">
               About Me
@@ -117,7 +102,9 @@ export default function Home() {
       </div>
 
       {/* Resume Section Component */}
-      <ResumeSection />
+      <div id="resume">
+        <ResumeSection />
+      </div>
 
       {/* Contact Component */}
       <ContactSection />

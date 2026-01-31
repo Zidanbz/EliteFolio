@@ -7,7 +7,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronRight, Filter, SortAsc, ExternalLink, Github, Code2, Rocket, Target } from 'lucide-react';
+import { ChevronRight, ExternalLink, Github, Code2, Rocket, Target, Cpu, Calendar } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const CATEGORIES = ['All', 'Web Development', 'Mobile Apps', 'Data Science', 'UI Design'];
 
@@ -111,43 +112,35 @@ const PROJECTS: Project[] = [
 
 export function ProjectSection() {
   const [filter, setFilter] = useState('All');
-  const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const filteredProjects = useMemo(() => {
-    let result = filter === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
-    return result.sort((a, b) => {
-      const dateA = new Date(a.date).getTime();
-      const dateB = new Date(b.date).getTime();
-      return sortOrder === 'newest' ? dateB - dateA : dateA - dateB;
-    });
-  }, [filter, sortOrder]);
+    return filter === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+  }, [filter]);
 
   return (
-    <section id="projects" className="py-24 px-6 max-w-7xl mx-auto">
+    <section id="work" className="py-24 px-6 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div>
-          <h2 className="text-4xl font-headline font-bold mb-4 text-white">Featured Projects</h2>
-          <p className="text-muted-foreground max-w-lg">A selection of my recent works in software engineering and digital design.</p>
-        </div>
-        <div className="flex flex-wrap gap-4 items-center">
-          <div className="flex gap-2 p-1 glass-morphism rounded-lg">
-            {CATEGORIES.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-md text-sm transition-all ${
-                  filter === cat ? 'bg-primary text-primary-foreground font-medium' : 'hover:bg-white/5 text-muted-foreground'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[10px] font-bold uppercase tracking-widest text-primary mb-4">
+            My Portfolio
           </div>
-          <Button variant="outline" size="sm" onClick={() => setSortOrder(s => s === 'newest' ? 'oldest' : 'newest')} className="glass-morphism border-white/10 hover:bg-white/5 text-white">
-            <SortAsc className="mr-2 h-4 w-4" />
-            {sortOrder === 'newest' ? 'Newest' : 'Oldest'}
-          </Button>
+          <h2 className="text-4xl md:text-5xl font-headline font-bold text-white">Featured Projects</h2>
+        </div>
+        <div className="flex flex-wrap gap-2 p-1 glass-morphism rounded-xl border-white/5">
+          {CATEGORIES.map(cat => (
+            <button
+              key={cat}
+              onClick={() => setFilter(cat)}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+                filter === cat 
+                  ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20' 
+                  : 'text-muted-foreground hover:text-white hover:bg-white/5'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -155,7 +148,7 @@ export function ProjectSection() {
         {filteredProjects.map((project) => {
           const img = PlaceHolderImages.find(p => p.id === project.imageId);
           return (
-            <Card key={project.id} className="group overflow-hidden glass-morphism border-white/5 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2">
+            <Card key={project.id} className="group overflow-hidden glass-morphism border-white/5 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 flex flex-col">
               <div className="relative aspect-[4/3] overflow-hidden">
                 {img && (
                   <Image
@@ -167,43 +160,44 @@ export function ProjectSection() {
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
-                <Badge className="absolute top-4 left-4 glass-morphism text-white border-white/10">{project.category}</Badge>
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-headline font-semibold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
-                <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map(tag => (
-                    <span key={tag} className="text-[10px] text-muted-foreground bg-white/5 px-2 py-1 rounded">#{tag}</span>
-                  ))}
+                <div className="absolute top-4 left-4">
+                  <Badge className="glass-morphism text-white border-white/10 backdrop-blur-md px-3 py-1 text-[10px] font-bold tracking-wider uppercase">
+                    {project.category}
+                  </Badge>
                 </div>
-                <Button 
-                  variant="link" 
-                  className="p-0 h-auto text-primary group-hover:gap-3 transition-all font-bold"
-                  onClick={() => setSelectedProject(project)}
-                >
-                  View Case Study <ChevronRight className="ml-1 h-4 w-4" />
-                </Button>
+              </div>
+              <CardContent className="p-6 flex-1 flex flex-col">
+                <h3 className="text-xl font-headline font-bold mb-3 group-hover:text-primary transition-colors line-clamp-1">{project.title}</h3>
+                <p className="text-sm text-muted-foreground mb-6 line-clamp-2 leading-relaxed">{project.description}</p>
+                <div className="mt-auto flex items-center justify-between">
+                  <div className="flex gap-1.5">
+                    {project.tags.slice(0, 2).map(tag => (
+                      <span key={tag} className="text-[9px] font-bold uppercase tracking-tighter text-muted-foreground border border-white/5 px-2 py-0.5 rounded-md bg-white/[0.02]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <Button 
+                    variant="link" 
+                    className="p-0 h-auto text-primary text-xs font-bold group-hover:gap-2 transition-all"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    Details <ChevronRight className="ml-0.5 h-3.5 w-3.5" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           );
         })}
       </div>
 
-      {/* Case Study Dialog */}
+      {/* Responsive Case Study Dialog */}
       <Dialog open={!!selectedProject} onOpenChange={(open) => !open && setSelectedProject(null)}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto glass-morphism border-white/10 bg-background/95 backdrop-blur-xl">
+        <DialogContent className="sm:max-w-[700px] p-0 overflow-hidden glass-morphism border-white/10 bg-background/95 backdrop-blur-2xl">
           {selectedProject && (
-            <>
-              <DialogHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <Badge variant="secondary" className="bg-primary/20 text-primary border-primary/20">{selectedProject.category}</Badge>
-                  <span className="text-xs text-muted-foreground">{new Date(selectedProject.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}</span>
-                </div>
-                <DialogTitle className="text-4xl font-headline font-bold text-white mb-4">{selectedProject.title}</DialogTitle>
-              </DialogHeader>
-
-              <div className="relative aspect-video w-full rounded-2xl overflow-hidden mb-8 border border-white/5">
+            <div className="flex flex-col max-h-[90vh]">
+              {/* Image Header */}
+              <div className="relative w-full aspect-[21/9] border-b border-white/5">
                 {PlaceHolderImages.find(p => p.id === selectedProject.imageId) && (
                   <Image
                     src={PlaceHolderImages.find(p => p.id === selectedProject.imageId)!.imageUrl}
@@ -213,61 +207,82 @@ export function ProjectSection() {
                     data-ai-hint={PlaceHolderImages.find(p => p.id === selectedProject.imageId)!.imageHint}
                   />
                 )}
+                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+                <div className="absolute bottom-6 left-8 right-8">
+                  <div className="flex items-center gap-3 mb-3">
+                    <Badge variant="secondary" className="bg-primary/20 text-primary border-primary/20 text-[10px] font-bold uppercase">
+                      {selectedProject.category}
+                    </Badge>
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
+                      <Calendar className="h-3.5 w-3.5" />
+                      {new Date(selectedProject.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
+                    </div>
+                  </div>
+                  <DialogTitle className="text-3xl font-headline font-bold text-white tracking-tight">
+                    {selectedProject.title}
+                  </DialogTitle>
+                </div>
               </div>
 
-              <div className="grid md:grid-cols-3 gap-12">
-                <div className="md:col-span-2 space-y-8">
-                  <div>
-                    <h4 className="flex items-center gap-2 text-white font-headline font-bold text-xl mb-4">
-                      <Target className="h-5 w-5 text-primary" /> Overview
-                    </h4>
-                    <p className="text-muted-foreground leading-relaxed text-lg">
-                      {selectedProject.fullDescription}
-                    </p>
-                  </div>
+              <ScrollArea className="flex-1 p-8">
+                <div className="grid md:grid-cols-5 gap-10">
+                  {/* Left Column: Details */}
+                  <div className="md:col-span-3 space-y-8">
+                    <div>
+                      <h4 className="flex items-center gap-2 text-white font-bold text-sm uppercase tracking-widest mb-4">
+                        <Target className="h-4 w-4 text-primary" /> Project Overview
+                      </h4>
+                      <p className="text-muted-foreground leading-relaxed text-[15px]">
+                        {selectedProject.fullDescription}
+                      </p>
+                    </div>
 
-                  <div>
-                    <h4 className="flex items-center gap-2 text-white font-headline font-bold text-xl mb-4">
-                      <Code2 className="h-5 w-5 text-primary" /> Core Features
-                    </h4>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {selectedProject.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-3 text-muted-foreground bg-white/5 p-4 rounded-xl border border-white/5">
-                          <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="space-y-8">
-                  <div className="glass-morphism p-6 rounded-2xl border-white/5">
-                    <h4 className="text-white font-bold mb-4 uppercase text-xs tracking-widest">Tech Stack</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.tags.map(tag => (
-                        <Badge key={tag} variant="outline" className="bg-white/5 border-white/10 text-white">
-                          {tag}
-                        </Badge>
-                      ))}
+                    <div>
+                      <h4 className="flex items-center gap-2 text-white font-bold text-sm uppercase tracking-widest mb-4">
+                        <Cpu className="h-4 w-4 text-primary" /> Key Features
+                      </h4>
+                      <ul className="space-y-3">
+                        {selectedProject.features.map((feature, i) => (
+                          <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground/90 group">
+                            <div className="w-1.5 h-1.5 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 
-                  <div className="space-y-3">
-                    {selectedProject.links?.demo && (
-                      <Button className="w-full bg-primary text-primary-foreground font-bold h-12 rounded-xl group" onClick={() => window.open(selectedProject.links?.demo, '_blank')}>
-                        Live Preview <Rocket className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                      </Button>
-                    )}
-                    {selectedProject.links?.github && (
-                      <Button variant="outline" className="w-full glass-morphism border-white/10 text-white font-bold h-12 rounded-xl" onClick={() => window.open(selectedProject.links?.github, '_blank')}>
-                        View Source <Github className="ml-2 h-4 w-4" />
-                      </Button>
-                    )}
+                  {/* Right Column: Meta */}
+                  <div className="md:col-span-2 space-y-8">
+                    <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/5">
+                      <h4 className="flex items-center gap-2 text-white font-bold text-[10px] uppercase tracking-widest mb-4">
+                        <Code2 className="h-3.5 w-3.5 text-primary" /> Tech Stack
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProject.tags.map(tag => (
+                          <span key={tag} className="text-[10px] font-bold bg-white/5 border border-white/10 text-white/80 px-2.5 py-1 rounded-lg">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-3">
+                      {selectedProject.links?.demo && (
+                        <Button className="w-full bg-primary text-primary-foreground font-bold h-11 rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform group" onClick={() => window.open(selectedProject.links?.demo, '_blank')}>
+                          Live Preview <Rocket className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Button>
+                      )}
+                      {selectedProject.links?.github && (
+                        <Button variant="outline" className="w-full glass-morphism border-white/10 text-white font-bold h-11 rounded-xl hover:bg-white/5" onClick={() => window.open(selectedProject.links?.github, '_blank')}>
+                          Source Code <Github className="ml-2 h-4 w-4" />
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </>
+              </ScrollArea>
+            </div>
           )}
         </DialogContent>
       </Dialog>

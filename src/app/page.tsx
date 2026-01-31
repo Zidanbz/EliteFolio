@@ -1,90 +1,99 @@
 
 import React from 'react';
-import { ThreeScene } from '@/components/ThreeScene';
+import Image from 'next/image';
 import { ProjectSection } from '@/components/ProjectSection';
 import { ResumeSection } from '@/components/ResumeSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Button } from '@/components/ui/button';
-import { ChevronDown, Code, Cpu, Layout, ArrowRight } from 'lucide-react';
+import { ChevronDown, Code, Cpu, Layout, ArrowRight, Box } from 'lucide-react';
 import { Toaster } from '@/components/ui/toaster';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
+  const profileImg = PlaceHolderImages.find(img => img.id === 'profile-photo');
+
   return (
     <main className="relative bg-background overflow-hidden">
       {/* Navbar */}
       <nav className="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center backdrop-blur-sm border-b border-white/5">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-primary-foreground">E</div>
-          <span className="font-headline font-bold text-xl tracking-tight text-white uppercase">Elitefolio</span>
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-primary-foreground">P</div>
+          <span className="font-headline font-bold text-xl tracking-tight text-white uppercase">Portfolio</span>
         </div>
-        <div className="hidden md:flex gap-8 text-sm font-medium text-muted-foreground">
-          <a href="#projects" className="hover:text-primary transition-colors">Work</a>
+        <div className="hidden md:flex gap-8 text-sm font-medium text-muted-foreground items-center">
+          <a href="#work" className="hover:text-primary transition-colors">Work</a>
+          <a href="#about" className="hover:text-primary transition-colors">About</a>
           <a href="#resume" className="hover:text-primary transition-colors">Resume</a>
-          <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
         </div>
-        <Button variant="outline" className="glass-morphism border-white/10 text-white hidden sm:flex">Let's Talk</Button>
+        <div className="hidden sm:block" />
       </nav>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5 -z-10 animate-gradient-shift" />
-        
-        <div className="container px-6 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="animate-in fade-in slide-in-from-left-12 duration-1000">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-secondary mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
-              </span>
-              Available for new projects
+      {/* Hero / About Section */}
+      <section id="about" className="relative min-h-screen flex items-center pt-32 pb-20">
+        <div className="container px-6 grid lg:grid-cols-12 gap-16 items-center">
+          
+          {/* Left: Profile Image */}
+          <div className="lg:col-span-5 relative animate-in fade-in slide-in-from-left-12 duration-1000">
+            <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden border-2 border-white/5 group">
+              {profileImg && (
+                <Image 
+                  src={profileImg.imageUrl} 
+                  alt="Rizky Pratama" 
+                  fill 
+                  className="object-cover"
+                  data-ai-hint={profileImg.imageHint}
+                />
+              )}
+              {/* Floating Glass Icon */}
+              <div className="absolute top-6 right-6 w-16 h-16 glass-morphism rounded-2xl flex items-center justify-center border-white/10 animate-float">
+                <Box className="text-white h-8 w-8" />
+              </div>
             </div>
-            <h1 className="text-6xl md:text-8xl font-headline font-bold text-white mb-6 leading-none">
-              Engineering <br />
-              <span className="text-primary italic">Digital Excellence</span>
+            {/* Decorative element */}
+            <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/20 blur-3xl -z-10" />
+          </div>
+
+          {/* Right: Content */}
+          <div className="lg:col-span-7 animate-in fade-in slide-in-from-right-12 duration-1000 delay-200">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[10px] font-bold uppercase tracking-widest text-primary mb-6">
+              About Me
+            </div>
+            <h1 className="text-5xl md:text-7xl font-headline font-bold text-white mb-8 leading-[1.1]">
+              Beyond the <br />
+              <span className="text-primary italic">Pixels</span>
             </h1>
-            <p className="text-muted-foreground text-xl max-w-xl mb-10 leading-relaxed">
-              Computer Science student specialized in building premium web architectures and interactive user experiences.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-primary text-primary-foreground font-bold px-8 h-14 text-lg hover:scale-105 transition-transform">
-                Explore Work <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button size="lg" variant="outline" className="glass-morphism border-white/10 text-white font-bold h-14 px-8 text-lg">
-                View Resume
-              </Button>
+            
+            <div className="space-y-6 text-muted-foreground text-lg max-w-2xl mb-12">
+              <p>
+                Hello! I'm <span className="text-white font-semibold">Rizky Pratama</span>, a final-year Computer Science student based in Jakarta. I bridge the gap between <span className="text-primary">functional code</span> and <span className="text-secondary">visual storytelling</span>.
+              </p>
+              <p>
+                My journey started with tweaking CSS on my personal blog and evolved into building scalable web applications. I believe that good design isn't just about how it looks, but how it works for the user.
+              </p>
+              <p>
+                When I'm not coding, you can find me exploring Jakarta's coffee scene, capturing street photography, or contributing to open-source UI libraries.
+              </p>
+            </div>
+
+            {/* Stats Grid */}
+            <div className="grid grid-cols-3 gap-6">
+              {[
+                { label: 'Years Coding', value: '3+' },
+                { label: 'Projects Done', value: '15+' },
+                { label: 'Current GPA', value: '4.0' },
+              ].map((stat, i) => (
+                <div key={i} className="glass-morphism p-6 rounded-2xl border-white/5">
+                  <p className="text-3xl font-headline font-bold text-white mb-1">{stat.value}</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
-
-          <div className="relative flex items-center justify-center animate-in fade-in zoom-in duration-1000 delay-300">
-            <div className="absolute w-[400px] h-[400px] bg-primary/20 rounded-full blur-[100px] animate-pulse" />
-            <ThreeScene />
-          </div>
-        </div>
-
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-muted-foreground opacity-50">
-          <ChevronDown className="h-8 w-8" />
-        </div>
-      </section>
-
-      {/* Expertise Stats */}
-      <section className="py-20 border-y border-white/5 bg-white/[0.02]">
-        <div className="container px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
-          {[
-            { label: 'Lines of Code', value: '150K+' },
-            { label: 'Finished Projects', value: '24' },
-            { label: 'Tech Stack', value: '12+' },
-            { label: 'Client Satisfaction', value: '100%' },
-          ].map((stat, i) => (
-            <div key={i} className="text-center">
-              <p className="text-4xl font-headline font-bold text-white mb-1">{stat.value}</p>
-              <p className="text-sm text-muted-foreground uppercase tracking-wider">{stat.label}</p>
-            </div>
-          ))}
         </div>
       </section>
 
       {/* Expertise Cards */}
-      <section className="py-24 px-6 max-w-7xl mx-auto">
+      <section className="py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
         <div className="grid md:grid-cols-3 gap-8">
           {[
             { icon: Code, title: 'Clean Architecture', desc: 'Focusing on maintainable, scalable and modular codebase using industry standards.' },
@@ -103,7 +112,9 @@ export default function Home() {
       </section>
 
       {/* Projects Component */}
-      <ProjectSection />
+      <div id="work">
+        <ProjectSection />
+      </div>
 
       {/* Resume Section Component */}
       <ResumeSection />
@@ -115,10 +126,10 @@ export default function Home() {
       <footer className="py-12 px-6 border-t border-white/5 text-center bg-white/[0.01]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-primary rounded flex items-center justify-center font-bold text-xs text-primary-foreground">E</div>
-            <span className="font-headline font-bold text-lg text-white uppercase tracking-tighter">Elitefolio</span>
+            <div className="w-6 h-6 bg-primary rounded flex items-center justify-center font-bold text-xs text-primary-foreground">P</div>
+            <span className="font-headline font-bold text-lg text-white uppercase tracking-tighter">Portfolio</span>
           </div>
-          <p className="text-muted-foreground text-sm">© 2024 Elitefolio Pro. Designed for high-end developers.</p>
+          <p className="text-muted-foreground text-sm">© 2024 Portfolio Pro. Designed for high-end developers.</p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <a href="#" className="hover:text-white transition-colors">Privacy</a>
             <a href="#" className="hover:text-white transition-colors">Terms</a>

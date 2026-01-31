@@ -1,0 +1,62 @@
+===========================================================
+      PANDUAN KUSTOMISASI PORTOFOLIO PREMIUM (UNTUK PEMULA)
+===========================================================
+
+Halo! Selamat karena telah memiliki portofolio futuristik ini. 
+Anda tidak perlu menjadi ahli coding untuk mengubah isinya. 
+Ikuti langkah-langkah sederhana di bawah ini:
+
+-----------------------------------------------------------
+1. CARA MENGGANTI NAMA & TENTANG SAYA (BIO)
+-----------------------------------------------------------
+Buka file: src/app/page.tsx
+- Cari teks "Rizky Pratama" dan ganti dengan nama Anda.
+- Cari bagian paragraf "Beyond the Pixels" dan ganti teks perkenalan di bawahnya dengan cerita Anda sendiri.
+- Di bagian "Stats Grid", Anda bisa mengubah angka "Years Coding", "Projects Done", atau "GPA".
+
+-----------------------------------------------------------
+2. CARA MENGGANTI DATA PROJECT
+-----------------------------------------------------------
+Buka file: src/components/ProjectSection.tsx
+- Cari bagian yang dimulai dengan "const PROJECTS = [".
+- Di sana Anda akan melihat daftar proyek. Anda cukup mengganti teks di dalam tanda kutip:
+  * title: Judul proyek Anda.
+  * category: Kategori (Web, Mobile, dll).
+  * description: Penjelasan singkat untuk kartu.
+  * fullDescription: Penjelasan mendalam yang muncul saat pop-up dibuka.
+  * features: Daftar fitur unggulan.
+  * tags: Skill yang digunakan (React, Figma, dll).
+
+-----------------------------------------------------------
+3. CARA MENGGANTI RESUME (PENGALAMAN & PENDIDIKAN)
+-----------------------------------------------------------
+Buka file: src/components/ResumeSection.tsx
+- File ini berisi timeline perjalanan Anda.
+- Cari teks seperti "Frontend Engineer Intern" atau "Computer Science".
+- Ganti nama perusahaan, universitas, tahun, dan poin-poin pencapaian Anda di sana.
+
+-----------------------------------------------------------
+4. CARA MENGGANTI GAMBAR/FOTO
+-----------------------------------------------------------
+Buka file: src/lib/placeholder-images.json
+- File ini mengatur semua gambar di website.
+- Cari "id": "profile-photo" untuk mengganti foto profil Anda.
+- Ganti link di "imageUrl" dengan link foto Anda (bisa dari Google Drive yang di-share public, Unsplash, atau hosting gambar lainnya).
+- Lakukan hal yang sama untuk project1, project2, dst.
+
+-----------------------------------------------------------
+5. CARA MENGGANTI NOMOR WHATSAPP & EMAIL
+-----------------------------------------------------------
+Buka file: src/components/ContactSection.tsx
+- Cari teks "https://wa.me/yourphonenumber".
+- Ganti "yourphonenumber" dengan nomor WhatsApp Anda (Gunakan format kode negara, misal: 628123456789).
+
+-----------------------------------------------------------
+TIPS TAMBAHAN:
+-----------------------------------------------------------
+- Pastikan setiap teks yang Anda masukkan tetap berada di dalam tanda kutip ( "teks Anda" ).
+- Jangan menghapus tanda koma ( , ) atau kurung kurawal ( { } ) agar website tidak error.
+- Jika terjadi kesalahan, Anda bisa menekan tombol 'Undo' di editor Anda.
+
+Selamat berkarya dengan portofolio baru Anda!
+===========================================================

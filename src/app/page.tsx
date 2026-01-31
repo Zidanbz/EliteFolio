@@ -21,8 +21,8 @@ export default function Home() {
           <span className="font-headline font-bold text-xl tracking-tight text-white uppercase">Portfolio</span>
         </div>
         <div className="hidden md:flex gap-8 text-sm font-medium text-muted-foreground items-center">
+          <a href="#about" className="text-white hover:text-primary transition-colors">Home</a>
           <a href="#work" className="hover:text-primary transition-colors">Work</a>
-          <a href="#about" className="hover:text-primary transition-colors">About</a>
           <a href="#resume" className="hover:text-primary transition-colors">Resume</a>
         </div>
         <div className="hidden sm:block" />
@@ -30,11 +30,11 @@ export default function Home() {
 
       {/* Hero / About Section */}
       <section id="about" className="relative min-h-screen flex items-center pt-32 pb-20">
-        <div className="container px-6 grid lg:grid-cols-12 gap-16 items-center">
+        <div className="container px-6 grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
           
-          {/* Left: Profile Image */}
-          <div className="lg:col-span-5 relative animate-in fade-in slide-in-from-left-12 duration-1000">
-            <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden border-2 border-white/5 group">
+          {/* Left: Profile Image - Smaller & Compact */}
+          <div className="lg:col-span-4 relative animate-in fade-in slide-in-from-left-12 duration-1000">
+            <div className="relative aspect-[4/5] max-w-[360px] mx-auto lg:mx-0 rounded-[2rem] overflow-hidden border-2 border-white/5 group shadow-2xl shadow-primary/10">
               {profileImg && (
                 <Image 
                   src={profileImg.imageUrl} 
@@ -45,16 +45,16 @@ export default function Home() {
                 />
               )}
               {/* Floating Glass Icon */}
-              <div className="absolute top-6 right-6 w-16 h-16 glass-morphism rounded-2xl flex items-center justify-center border-white/10 animate-float">
-                <Box className="text-white h-8 w-8" />
+              <div className="absolute top-6 right-6 w-12 h-12 glass-morphism rounded-xl flex items-center justify-center border-white/10 animate-float">
+                <Box className="text-white h-6 w-6" />
               </div>
             </div>
             {/* Decorative element */}
             <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/20 blur-3xl -z-10" />
           </div>
 
-          {/* Right: Content */}
-          <div className="lg:col-span-7 animate-in fade-in slide-in-from-right-12 duration-1000 delay-200">
+          {/* Right: Content - More space for text */}
+          <div className="lg:col-span-8 animate-in fade-in slide-in-from-right-12 duration-1000 delay-200">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[10px] font-bold uppercase tracking-widest text-primary mb-6">
               About Me
             </div>
@@ -63,7 +63,7 @@ export default function Home() {
               <span className="text-primary italic">Pixels</span>
             </h1>
             
-            <div className="space-y-6 text-muted-foreground text-lg max-w-2xl mb-12">
+            <div className="space-y-6 text-muted-foreground text-lg max-w-3xl mb-12">
               <p>
                 Hello! I'm <span className="text-white font-semibold">Rizky Pratama</span>, a final-year Computer Science student based in Jakarta. I bridge the gap between <span className="text-primary">functional code</span> and <span className="text-secondary">visual storytelling</span>.
               </p>
@@ -76,15 +76,15 @@ export default function Home() {
             </div>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-4 md:gap-6 max-w-2xl">
               {[
                 { label: 'Years Coding', value: '3+' },
                 { label: 'Projects Done', value: '15+' },
                 { label: 'Current GPA', value: '4.0' },
               ].map((stat, i) => (
-                <div key={i} className="glass-morphism p-6 rounded-2xl border-white/5">
-                  <p className="text-3xl font-headline font-bold text-white mb-1">{stat.value}</p>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{stat.label}</p>
+                <div key={i} className="glass-morphism p-5 rounded-2xl border-white/5">
+                  <p className="text-2xl md:text-3xl font-headline font-bold text-white mb-1">{stat.value}</p>
+                  <p className="text-[9px] md:text-[10px] text-muted-foreground uppercase tracking-widest">{stat.label}</p>
                 </div>
               ))}
             </div>

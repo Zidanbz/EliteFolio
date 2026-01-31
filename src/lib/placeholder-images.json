@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project1",
+      "description": "AI-powered web application interface",
+      "imageUrl": "https://images.unsplash.com/photo-1591696331111-ef9586a5b17a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlfGVufDB8fHx8MTc2OTc0OTkwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artificial intelligence"
+    },
+    {
+      "id": "project2",
+      "description": "Mobile app dashboard for health tracking",
+      "imageUrl": "https://images.unsplash.com/photo-1764347923709-fc48487f2486?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW9iaWxlJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc2OTc5NzE3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile dashboard"
+    },
+    {
+      "id": "project3",
+      "description": "Data visualization charts and graphs",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkYXRhJTIwYW5hbHlzaXN8ZW58MHx8fHwxNzY5NzQxMTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data analysis"
+    },
+    {
+      "id": "project4",
+      "description": "Cloud infrastructure diagram",
+      "imageUrl": "https://images.unsplash.com/photo-1667984390553-7f439e6ae401?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjbG91ZCUyMGNvbXB1dGluZ3xlbnwwfHx8fDE3Njk4MzA5NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cloud computing"
+    },
+    {
+      "id": "project5",
+      "description": "Modern ecommerce store UI",
+      "imageUrl": "https://images.unsplash.com/photo-1629828367362-ed0269bef233?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlY29tbWVyY2UlMjBkZXNpZ258ZW58MHx8fHwxNzY5ODMwOTU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ecommerce design"
+    },
+    {
+      "id": "project6",
+      "description": "Cybersecurity terminal interface",
+      "imageUrl": "https://images.unsplash.com/photo-1642314524216-f119c635fc08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoYWNraW5nJTIwY29kZXxlbnwwfHx8fDE3Njk4MzA5NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hacking code"
+    }
+  ]
 }

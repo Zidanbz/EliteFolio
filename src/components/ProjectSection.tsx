@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -7,11 +6,10 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronRight, ExternalLink, Github, Code2, Rocket, Target, Cpu, Calendar } from 'lucide-react';
+import { ChevronRight, Code2, Rocket, Target, Cpu, Calendar } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -271,11 +269,6 @@ export function ProjectSection() {
                       {selectedProject.links?.demo && (
                         <Button className="w-full bg-primary text-primary-foreground font-bold h-11 rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform group" onClick={() => window.open(selectedProject.links?.demo, '_blank')}>
                           Live Preview <Rocket className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Button>
-                      )}
-                      {selectedProject.links?.github && (
-                        <Button variant="outline" className="w-full glass-morphism border-white/10 text-white font-bold h-11 rounded-xl hover:bg-white/5" onClick={() => window.open(selectedProject.links?.github, '_blank')}>
-                          Source Code <Github className="ml-2 h-4 w-4" />
                         </Button>
                       )}
                     </div>
